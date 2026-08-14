@@ -1,0 +1,53 @@
+{
+  "name": "@fileforge/desktop",
+  "version": "0.1.0",
+  "description": "FileForge 桌面壳:Electron 进程内嵌 server,双击即用",
+  "private": true,
+  "type": "module",
+  "author": "yy082",
+  "main": "dist/main.cjs",
+  "scripts": {
+    "build": "node scripts/copy-web.mjs && node scripts/build.mjs",
+    "dev": "node scripts/launch.cjs",
+    "selftest": "node scripts/selftest.cjs",
+    "dist": "npm run build && electron-builder"
+  },
+  "dependencies": {
+    "@fileforge/server": "0.1.0",
+    "ffmpeg-static": "^5.2.0",
+    "ffprobe-static": "^3.1.0",
+    "sharp": "^0.33.5"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8",
+    "typescript": "^5.7.0"
+  },
+  "build": {
+    "appId": "com.fileforge.app",
+    "productName": "FileForge",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**",
+      "web-dist/**",
+      "!node_modules/.bin"
+    ],
+    "asarUnpack": [
+      "node_modules/@img/**",
+      "node_modules/sharp/**",
+      "node_modules/ffmpeg-static/**",
+      "node_modules/ffprobe-static/**"
+    ],
+    "win": {
+      "target": "nsis"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "shortcutName": "FileForge"
+    }
+  }
+}

@@ -12,12 +12,16 @@
     "build:web": "npm run build -w @fileforge/web",
     "smoke": "npm run build -w @fileforge/core && npm run smoke -w @fileforge/core",
     "dev:server": "npm run build -w @fileforge/core && npm run dev -w @fileforge/server",
-    "dev:web": "npm run dev -w @fileforge/web"
+    "dev:web": "npm run dev -w @fileforge/web",
+    "dev:desktop": "npm run build && npm run build:web && npm run build -w @fileforge/desktop && npm run dev -w @fileforge/desktop",
+    "dist:desktop": "npm run build && npm run build:web && npm run dist -w @fileforge/desktop"
   },
   "license": "MIT",
   "allowScripts": {
     "esbuild": true,
     "ffmpeg-static": true,
-    "sharp": true
+    "sharp": true,
+    "electron": true,
+    "electron-builder": true
   }
 }

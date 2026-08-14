@@ -2,6 +2,7 @@ node_modules/
 dist/
 out/
 release/
+web-dist/
 .work/
 *.log
 .DS_Store
