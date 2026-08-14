@@ -4,7 +4,7 @@
   "description": "FileForge 桌面壳:Electron 进程内嵌 server,双击即用",
   "private": true,
   "type": "module",
-  "author": "yy082",
+  "author": "yyy082",
   "main": "dist/main.cjs",
   "scripts": {
     "build": "node scripts/copy-web.mjs && node scripts/build.mjs",

@@ -60,6 +60,6 @@ npm run dist:desktop
 
 ## License
 
-[MIT](LICENSE) © 2026 yy082
+[MIT](LICENSE) © 2026 yyy082
 
 转换引擎由各自许可证保护:FFmpeg(LGPL/GPL)、sharp(Apache-2.0)。
