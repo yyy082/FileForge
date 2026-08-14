@@ -118,6 +118,53 @@ body {
   font-size: 14px;
 }
 
+.summary {
+  margin-top: 18px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.summary-count {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.summary-running {
+  color: var(--accent);
+}
+
+.summary-done {
+  color: var(--ok);
+}
+
+.quality-picker {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+}
+
+.quality-btn {
+  padding: 4px 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--panel);
+  font-size: 12px;
+  cursor: pointer;
+  transition: border-color 0.12s, background 0.12s;
+}
+
+.quality-btn.active {
+  border-color: var(--accent);
+  background: #eef4ff;
+  color: var(--accent);
+  font-weight: 600;
+}
+
 .targets {
   margin-top: 24px;
 }
@@ -127,6 +174,98 @@ body {
   margin: 0 0 12px;
   color: var(--muted);
   font-weight: 600;
+}
+
+.targets.all {
+  padding: 18px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.file-list {
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.file-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+}
+
+.file-head {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.file-unsupported {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #fdf0f0;
+  color: var(--danger);
+  border: 1px solid #f4d0d0;
+  font-size: 12px;
+}
+
+.per-file {
+  margin-top: 4px;
+}
+
+.jobline {
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.job-label {
+  font-size: 13px;
+  color: var(--muted);
+  min-width: 56px;
+}
+
+.job-ok {
+  font-size: 14px;
+  color: var(--ok);
+}
+
+.job-err {
+  font-size: 13px;
+  color: var(--danger);
+}
+
+.progress {
+  flex: 1;
+  min-width: 120px;
+  height: 8px;
+  border-radius: 999px;
+  background: #edf0f4;
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--accent);
+  transition: width 0.2s;
+}
+
+.progress.indeterminate .progress-bar {
+  width: 30% !important;
+  animation: indeterminate 1.2s infinite linear;
+}
+
+@keyframes indeterminate {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(400%); }
 }
 
 .target-grid {
@@ -239,6 +378,12 @@ body {
 
 .download-btn:hover {
   background: var(--accent-strong);
+}
+
+.download-btn.small {
+  padding: 5px 14px;
+  font-size: 13px;
+  margin-top: 0;
 }
 
 .footer {

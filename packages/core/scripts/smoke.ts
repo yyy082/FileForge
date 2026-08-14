@@ -7,7 +7,8 @@ import path from 'node:path'
 import { mkdtemp, access, rm } from 'node:fs/promises'
 import sharp from 'sharp'
 import { runFfmpeg } from '../src/engines/ffmpeg.js'
-import { convertFile, sniffFile } from '../src/index.js'
+import { convertFile, sniffFile, inferParams } from '../src/index.js'
+import type { ProgressEvent } from '../src/index.js'
 
 const tmp = await mkdtemp(path.join(os.tmpdir(), 'fileforge-'))
 const results: string[] = []
@@ -76,6 +77,43 @@ await step('非法目标报错', async () => {
     threw = true
   }
   if (!threw) throw new Error('应拒绝 image→mp4')
+})
+
+// 5. M3.1 参数自动推断:分辨率→CRF、质量倾向→CRF/码率、默认音频码率
+const imgInfo = await sniffFile(pngPath)
+const vidInfo = await sniffFile(mp4Path)
+await step('推断:低分辨率视频默认 CRF=30', () => {
+  const p = inferParams(vidInfo, 'mp4')
+  if (p.crf !== 30) throw new Error(`320x240 应推断 CRF=30,实际 ${p.crf}`)
+})
+await step('推断:质量 100 → CRF=18', () => {
+  const p = inferParams(vidInfo, 'mp4', { quality: 100 })
+  if (p.crf !== 18) throw new Error(`质量 100 应 CRF=18,实际 ${p.crf}`)
+})
+await step('推断:音频默认 192k', () => {
+  const p = inferParams(vidInfo, 'mp3')
+  if (p.audioBitrate !== '192k') throw new Error(`mp3 默认应 192k,实际 ${p.audioBitrate}`)
+})
+await step('推断:avif 小图 effort=4', () => {
+  const p = inferParams(imgInfo, 'avif')
+  if (p.imageEffort !== 4) throw new Error(`320px 宽应 effort=4,实际 ${p.imageEffort}`)
+})
+
+// 6. M3.3 进度回调:图片路径应收到 started→done,ffmpeg 路径应收到编码百分比
+await step('进度:图片转换收到 started/done', async () => {
+  const events: ProgressEvent[] = []
+  await convertFile(pngPath, 'webp', tmp, { onProgress: (e) => events.push(e) })
+  if (events.length < 2) throw new Error(`图片应至少收到 2 个进度事件,实际 ${events.length}`)
+  const last = events[events.length - 1]
+  if (last.percent !== 100) throw new Error(`最后事件应为 100%,实际 ${last.percent}`)
+})
+await step('进度:ffmpeg 转码收到百分比事件', async () => {
+  const events: ProgressEvent[] = []
+  await convertFile(mp4Path, 'webm', tmp, { onProgress: (e) => events.push(e) })
+  const encoding = events.filter((e) => e.percent !== null)
+  if (encoding.length < 2) throw new Error(`ffmpeg 应收到至少 2 个带百分比事件,实际 ${encoding.length}`)
+  const last = events[events.length - 1]
+  if (last.percent !== 100) throw new Error(`最后事件应为 100%,实际 ${last.percent}`)
 })
 
 console.log(results.join('\n'))

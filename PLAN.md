@@ -66,9 +66,9 @@ FileForge\
 ## 五、里程碑
 
 - **M0** 初始化 monorepo + TS 骨架 + git ✅
-- **M1** core:嗅探 + sharp/FFmpeg 单文件转换(命令行 + 冒烟测试)
-- **M2** server API + Vue 前端:浏览器里拖文件 → 选格式 → 转 → 下载
-- **M3** 参数推断预设 + 任务队列 + 进度 + 批量
+- **M1** core:嗅探 + sharp/FFmpeg 单文件转换(命令行 + 冒烟测试)✅
+- **M2** server API + Vue 前端:浏览器里拖文件 → 选格式 → 转 → 下载 ✅
+- **M3** 参数推断预设 + 任务队列 + 进度 + 批量 ✅
 - **M4** Electron 壳 + electron-builder 打包 → 双击即用的 Windows 软件
 - **M5** 发布:README + LICENSE + GitHub Actions,打 tag 出安装包
 - **后置** 文档转换(pandoc)→ Office(LibreOffice 可选模块)

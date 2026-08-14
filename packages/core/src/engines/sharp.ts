@@ -6,8 +6,10 @@ import sharp from 'sharp'
 import type { ImageFormat } from '../formats.js'
 
 export interface ImageConvertOptions {
-  /** 0-100,影响有损格式质量(默认按格式取保守值) */
+  /** 0-100,影响有损格式质量 */
   quality?: number
+  /** avif 压缩 effort 0-9 */
+  effort?: number
 }
 
 export async function convertImage(
@@ -29,10 +31,12 @@ export async function convertImage(
       await sharp(input).png({ compressionLevel: 6 }).toFile(output)
       break
     case 'webp':
-      await sharp(input).webp({ quality: q ?? 82 }).toFile(output)
+      await sharp(input).webp({ quality: q ?? 82, effort: opts.effort }).toFile(output)
       break
     case 'avif':
-      await sharp(input).avif({ quality: q ?? 50 }).toFile(output)
+      await sharp(input)
+        .avif({ quality: q ?? 50, effort: opts.effort ?? 4 })
+        .toFile(output)
       break
     case 'gif':
       // sharp 输出静态 gif;动画 gif 输入默认只取第一帧(M3 再做动画处理)
