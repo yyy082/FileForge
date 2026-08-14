@@ -1,0 +1,20 @@
+{
+  "name": "fileforge",
+  "version": "0.1.0",
+  "private": true,
+  "description": "FileForge — 全能型文件格式转换工具(编排 FFmpeg/sharp + 自研智能层)",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "build": "npm run build -w @fileforge/core",
+    "smoke": "npm run build -w @fileforge/core && npm run smoke -w @fileforge/core"
+  },
+  "license": "MIT",
+  "allowScripts": {
+    "esbuild": true,
+    "ffmpeg-static": true,
+    "sharp": true
+  }
+}

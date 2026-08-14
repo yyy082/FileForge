@@ -1,0 +1,8 @@
+export { sniffFile } from './sniff.js'
+export type { MediaInfo } from './sniff.js'
+export { convertFile } from './convert.js'
+export type { ConvertOptions, ConvertResult } from './convert.js'
+export { validTargets } from './router.js'
+export type { TargetFormat } from './router.js'
+export { IMAGE_FORMATS, AUDIO_FORMATS, VIDEO_FORMATS, ALL_FORMATS } from './formats.js'
+export type { MediaKind } from './formats.js'
