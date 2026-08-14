@@ -10,23 +10,23 @@
     "build": "node scripts/copy-web.mjs && node scripts/build.mjs",
     "dev": "node scripts/launch.cjs",
     "selftest": "node scripts/selftest.cjs",
-    "dist": "npm run build && electron-builder"
+    "dist": "npm run build && node scripts/stage-native.mjs && node scripts/package.cjs"
   },
   "dependencies": {
-    "@fileforge/server": "0.1.0",
     "ffmpeg-static": "^5.2.0",
     "ffprobe-static": "^3.1.0",
     "sharp": "^0.33.5"
   },
   "devDependencies": {
     "@types/node": "^22.10.0",
-    "electron": "^33.2.0",
+    "electron": "^33.4.11",
     "electron-builder": "^25.1.8",
     "typescript": "^5.7.0"
   },
   "build": {
     "appId": "com.fileforge.app",
     "productName": "FileForge",
+    "electronVersion": "33.4.11",
     "directories": {
       "output": "release"
     },
