@@ -8,8 +8,11 @@
     "apps/*"
   ],
   "scripts": {
-    "build": "npm run build -w @fileforge/core",
-    "smoke": "npm run build -w @fileforge/core && npm run smoke -w @fileforge/core"
+    "build": "npm run build -w @fileforge/core && npm run build -w @fileforge/server",
+    "build:web": "npm run build -w @fileforge/web",
+    "smoke": "npm run build -w @fileforge/core && npm run smoke -w @fileforge/core",
+    "dev:server": "npm run build -w @fileforge/core && npm run dev -w @fileforge/server",
+    "dev:web": "npm run dev -w @fileforge/web"
   },
   "license": "MIT",
   "allowScripts": {

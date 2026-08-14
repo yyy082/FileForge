@@ -1,0 +1,249 @@
+:root {
+  --bg: #f6f7f9;
+  --panel: #ffffff;
+  --border: #e3e6ea;
+  --text: #1a2333;
+  --muted: #6b7480;
+  --accent: #2f6df6;
+  --accent-strong: #1f57d6;
+  --danger: #d64545;
+  --ok: #2f9e63;
+  --radius: 12px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+
+.page {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 40px 20px 60px;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.header h1 {
+  margin: 0 0 6px;
+  font-size: 30px;
+  letter-spacing: 0.5px;
+}
+
+.subtitle {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.dropzone {
+  border: 2px dashed var(--border);
+  border-radius: var(--radius);
+  background: var(--panel);
+  padding: 44px 20px;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.dropzone.active {
+  border-color: var(--accent);
+  background: #f0f5ff;
+}
+
+.dropzone.hasFile {
+  padding: 26px 20px;
+}
+
+.state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.drop-icon {
+  font-size: 40px;
+  color: var(--accent);
+  line-height: 1;
+}
+
+.hint {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.file-chip {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.file-name {
+  font-weight: 600;
+  word-break: break-all;
+}
+
+.file-meta {
+  color: var(--muted);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.error {
+  margin: 16px 0 0;
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: #fdf0f0;
+  color: var(--danger);
+  border: 1px solid #f4d0d0;
+  font-size: 14px;
+}
+
+.targets {
+  margin-top: 24px;
+}
+
+.targets h2 {
+  font-size: 16px;
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.target-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+  gap: 10px;
+}
+
+.target-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 14px 8px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--panel);
+  cursor: pointer;
+  transition: border-color 0.12s, box-shadow 0.12s;
+}
+
+.target-btn:hover:not(:disabled) {
+  border-color: var(--accent);
+  box-shadow: 0 2px 8px rgba(47, 109, 246, 0.12);
+}
+
+.target-btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.target-btn.active {
+  border-color: var(--accent);
+  background: #eef4ff;
+}
+
+.target-ext {
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.target-kind {
+  font-size: 11px;
+  color: var(--muted);
+  text-transform: capitalize;
+}
+
+.busy {
+  margin-top: 14px;
+  text-align: center;
+  color: var(--accent);
+  font-size: 14px;
+}
+
+.result {
+  margin-top: 24px;
+  padding: 22px;
+  border-radius: var(--radius);
+  background: var(--panel);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+}
+
+.result.done {
+  border-color: #cde9d8;
+  background: #f3fbf6;
+}
+
+.result.error {
+  border-color: #f4d0d0;
+  background: #fdf0f0;
+}
+
+.result-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--ok);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+}
+
+.result-icon.err {
+  background: var(--danger);
+}
+
+.result p {
+  margin: 0;
+  font-size: 15px;
+}
+
+.download-btn {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 10px 26px;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.download-btn:hover {
+  background: var(--accent-strong);
+}
+
+.footer {
+  margin-top: 40px;
+  text-align: center;
+  color: #a4abb5;
+  font-size: 12px;
+}
